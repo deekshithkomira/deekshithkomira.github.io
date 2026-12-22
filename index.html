@@ -741,6 +741,12 @@ a.pill,a.pill:hover{color:#04101C!important}
 .exp .o{background:none;-webkit-text-fill-color:#5EEAD4;color:#5EEAD4}
 .exp .w{border-color:rgba(45,212,191,.28);background:rgba(45,212,191,.06);color:#BFEFF0}
 .exp li::before{background:#2DD4BF;height:1.5px}
+.exp__s{margin:12px 0 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+.exp li.exp__g{padding-left:0;margin-top:12px;color:var(--ink);font-size:.95rem;font-weight:600}
+.exp li.exp__g:first-child{margin-top:2px}
+.exp li.exp__g::before{display:none}
+.exp__k{margin:18px 0 0;color:var(--ink-2);font-size:.88rem;line-height:1.6}
+.exp__k b{color:var(--ink);font-weight:600;margin-right:6px}
 .exp:hover{background:linear-gradient(90deg,rgba(45,212,191,.08),transparent 70%)}
 .exp-rail{background:linear-gradient(180deg,#5EEAD4,#38BDF8 70%,#3B82F6);box-shadow:0 0 12px rgba(45,212,191,.4)}
 
@@ -873,7 +879,7 @@ a.pill,a.pill:hover{color:#04101C!important}
       <p class="body">Explained clearly enough that a non-technical stakeholder can defend the answer in their own meeting — which is the part that actually decides whether the work gets used.</p>
       <div class="stat-row">
         <div><div class="v">10<u>+ hrs</u></div><div class="k">Saved weekly</div></div>
-        <div><div class="v">10<u>+</u></div><div class="k">Power BI dashboards</div></div>
+        <div><div class="v">20<u>+</u></div><div class="k">Power BI dashboards</div></div>
         <div><div class="v">50<u>+</u></div><div class="k">Report users</div></div>
       </div>
     </div>
@@ -1087,15 +1093,39 @@ a.pill,a.pill:hover{color:#04101C!important}
      stack:["Neural networks","MLP","FashionMNIST","Model selection"],link:"Classifying-Images"}
   ];
   var ROLES=[
-    {t:"Data Management Consultant",o:"Deloitte · Boston, MA",w:"Sep 2026 — Present · On-site",b:[
-      "Turn business and regulatory requirements into data definitions, standards and validation rules, with the data dictionaries and audit-ready documentation behind them.",
-      "Run data quality controls across <b>7+ source systems</b>, reconcile figures between systems, and trace each variance to its root cause.",
-      "Document data lineage from source to report, and track corrective actions to closure with client teams and engagement leadership."]},
-    {t:"AI Data Analyst Associate",o:"Deloitte",w:"Jun 2025 — Present · Full time",b:[
-      "Automated recurring ETL and data quality checks in Python and SQL, saving <b>10+ hours of manual work each week</b>.",
-      "Built and maintained <b>10+ Power BI dashboards</b> behind sales, revenue, cost and margin reporting, used by <b>50+ people</b>.",
-      "Wrote advanced T-SQL on Microsoft SQL Server to consolidate large datasets from multiple source systems.",
-      "Delivered <b>retrieval-augmented generation (RAG)</b> tools on large language models that cut manual research effort for client teams."]},
+    {t:"Data Management Consultant",o:"Deloitte · Boston, MA",w:"Sep 2026 — Present · On-site",
+     s:"Keep client data accurate, reconciled and traceable between business and IT teams.",b:[
+      {h:"Data pipelines"},
+      "Automated reconciliation pipelines with <b>PySpark</b>, from operational database to data lake and warehouse.",
+      "Scheduled ETL with <b>Apache Airflow</b> and monitored it with <b>Datadog</b>.",
+      "Support product and pipeline development in an Agile team, with unit and functional testing.",
+      {h:"Data quality and governance"},
+      "Validate data across <b>7+ source systems</b> and trace discrepancies to root cause.",
+      "Document data lineage, definitions and validation rules.",
+      "Audit data and reports, and track fixes to closure.",
+      {h:"Client requirements"},
+      "Turn business and data requirements into definitions and standards.",
+      "Answer client questions with business and application teams."],
+     k:"SQL Server, T-SQL, MySQL, Snowflake, AWS Lambda, Python, PySpark, Apache Airflow, Datadog, Power BI, Excel (Power Query)"},
+    {t:"AI Data Analyst Associate",o:"Deloitte",w:"Jun 2025 — Sep 2026 · Full time",
+     s:"Turned client teams' business questions into analytics and generative AI deliverables.",b:[
+      {h:"Client migration, legacy to new systems"},
+      "Helped migrate clients from their <b>legacy systems to new ones</b>.",
+      "Mapped and validated the data being moved, and traced differences back to the source.",
+      "Wrote user stories and tracked defects until they were fixed.",
+      "Wrote user guides and process flow diagrams for business users.",
+      {h:"Investment, hospital and pharma data"},
+      "Analyzed and reconciled investment data for multiple clients with <b>NeoXam, Bloomberg AIM and Eagle PACE</b>.",
+      "Worked on hospital billing, claims and health record data in <b>Epic</b>, under HIPAA rules.",
+      "Verified pharmaceutical manufacturing and scientific data under GMP and ALCOA+.",
+      {h:"Reporting and analytics"},
+      "Gathered requirements through interviews and workshops, wrote acceptance criteria and supported user acceptance testing (UAT).",
+      "Wrote advanced T-SQL (stored procedures, views, functions, tuning) to combine large datasets.",
+      "Built data models, ETL pipelines and <b>20+ recurring Power BI dashboards</b> used by <b>50+ people</b>.",
+      {h:"Automation and generative AI"},
+      "Automated ETL and data quality checks in Python and SQL, saving <b>10+ hours a week</b>.",
+      "Delivered <b>RAG</b> tools with LLMs and LangChain that cut manual research."],
+     k:"SQL Server, T-SQL, Python, Power BI (DAX, Power Query), Excel (VBA), LangChain"},
     {t:"Graduate Course Assistant",o:"Tufts University · Medford, MA",w:"Sep 2024 — Sep 2025 · Part time",b:[
       "Taught <b>50+ graduate students</b> Python, SQL, statistical modelling and data presentation.",
       "Reviewed <b>100+ analytical projects</b> for methodology, documentation and reproducibility.",
@@ -1217,7 +1247,7 @@ a.pill,a.pill:hover{color:#04101C!important}
   $("#explist").innerHTML=ROLES.map(function(r,i){
     return '<article class="exp rv"><div class="exp__vis">'+roleArt(i,ROLES.length)+'</div>'+
       '<div class="w">'+esc(r.w)+'</div><div><h3>'+esc(r.t)+'</h3>'+
-      '<div class="o">'+esc(r.o)+'</div><ul>'+r.b.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div></article>';
+      '<div class="o">'+esc(r.o)+'</div>'+(r.s?'<p class="exp__s">'+esc(r.s)+'</p>':'')+'<ul>'+r.b.map(function(x){return x.h?'<li class="exp__g">'+esc(x.h)+'</li>':'<li>'+x+'</li>';}).join("")+'</ul>'+(r.k?'<p class="exp__k"><b>Tools</b> '+esc(r.k)+'</p>':'')+'</div></article>';
   }).join("");
   (function(){
     var LV=["Not applicable","Used","Core to the role"];
